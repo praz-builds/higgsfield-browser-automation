@@ -1,5 +1,4 @@
 .venv/
-.env
 data/jobs.csv
 outputs/
 inputs/
@@ -8,6 +7,4 @@ browser_data/
 __pycache__/
 *.pyc
 .DS_Store
-*.json
-!package.json
 run.log

@@ -6,7 +6,6 @@ A standalone Python/Playwright script that automates video generation on [Higgsf
 **No Claude tokens are consumed during execution.** This is a plain Python script. Run it in your terminal:
 
 ```bash
-cd /Users/mac16/higgsfield-broweser-automation
 source .venv/bin/activate
 python3 src/main.py
 ```
@@ -79,10 +78,20 @@ Header typos (`imag_2`, `output_lik`, `duration (in secs)`) are auto-normalized.
 - Duration: 12s
 - Resolution: 720p
 
-## Credentials
-- `.env` has the service account JSON path and Sheet ID
-- `browser_data/` has the saved Higgsfield login session
-- Neither is committed to git
+## Credentials (INCLUDED IN REPO — make repo private after team imports)
+- `.env` — contains `SHEET_ID` and path to service account JSON
+- `service-account.json` — Google service account key for Sheet read/write
+  - SA email: `sheets-access-sa@cultivated-era-479012-h4.iam.gserviceaccount.com`
+  - Has Editor access to the Google Sheet
+- `browser_data/` — saved Higgsfield login session (NOT in repo, each user runs `python3 src/auth.py` once)
+
+### For a new team member cloning this repo:
+1. Clone the repo
+2. `python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt && python3 -m playwright install chromium`
+3. `python3 src/auth.py` — log in to Higgsfield in the browser that opens, then close it
+4. Add rows to the [Google Sheet](https://docs.google.com/spreadsheets/d/1AHECcMmW-B8fiGGDGM_darzXnRLMP-dK1Xk9Sx54G9w)
+5. `python3 src/main.py` — runs autonomously, no Claude needed
+6. **After importing, make the repo PRIVATE** (it has credentials)
 
 ## Common issues
 - See `MISTAKES.md` for known pitfalls and how to avoid them
